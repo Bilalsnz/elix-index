@@ -39,3 +39,13 @@ No wallet connection, signing, trading, minting, redeeming, harvesting, or paid 
 ## Run locally
 
 Open `index.html` in a modern browser. No build step or environment secrets are required. The contract reader loads ethers.js from jsDelivr and uses Montra's public Elysium RPC and read-only API.
+
+## Competition entry copy
+
+**Description:** ELIX is an independent fixed-basket research tool for Montra Composites. It verifies a pasted Composite address against a configured factory, reads the on-chain recipe, current underlying balances, claim configuration and share supply, and calculates basket NAV per share and concentration when public price evidence is available. It compares creation-time and current allocation weights when the user supplies verified historical prices, and explains the risks of immutable, non-rebalancing baskets. No wallet connection, transactions or paid APIs are required.
+
+**Demo path:** Open the Recipe Integrity Lab, paste a Composite contract address, verify the factory address, and select **Fetch recipe**. ELIX attempts to populate the original recipe, current balances, share supply and available public prices. Add verified creation-time prices to calculate historical allocation drift; optionally enter a secondary pool price to compare it with NAV.
+
+**Submission links:** https://elix-index-site.vercel.app · https://github.com/Bilalsnz/elix-index
+
+The default factory address is a development candidate and must be confirmed against the live CompositeFactory deployment before presenting a successful on-chain verification as official.
