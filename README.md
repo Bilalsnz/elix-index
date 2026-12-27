@@ -15,11 +15,11 @@ ELIX is an independent, read-only research tool for Montra Composites: immutable
 ## Data sources and limitations
 
 - Elysium chain ID: 99901. Public read RPC: `https://rpc.montraxyz.com`.
-- Default factory candidate: `0x8263E6DA770ee872c48A57E934Fc633f519205ab`. This is a configurable starting address supplied during development, not independently confirmed in the published Montra Launch registry documentation. The app checks `isComposite` before trusting it; verify the current CompositeFactory address against Montra's official Composite deployment information.
+- Factory discovery: the app reads `get(bytes32("compositeFactory"))` from the official Montra registry at `0xF1E2FA75422F889e565F3142bdbf60B28dce2aa7` on Elysium. No unverified factory address is hardcoded.
 - Composite recipe event: `CompositeCreated(address indexed composite,address indexed creator,uint256 index,address[] assets,uint256[] balances,uint256 claimMask,string name,string symbol)`. If the public RPC cannot return the historical event, original amounts must be entered manually.
 - Token prices are requested from Montra's public API where available. They are external observations, not a live oracle; the app does not claim price freshness or historical creation prices.
 - NAV and weights are only calculated when the relevant balances, supply and price inputs are present. All displayed values inherit the accuracy and timestamp alignment of those inputs.
-- A failed `isComposite` check can mean an incorrect factory address, an unsupported factory version, an invalid Composite address, or an RPC failure. It is not proof that the token is not a Composite.
+- A failed registry lookup or `isComposite` check is surfaced in the on-chain status area; the user can continue with the manual worksheet. It is not silently treated as a successful verification.
 - A successful read does not prove that every underlying token is transferable or redeemable under stress. No transaction is simulated or sent.
 - The RPC's historical log range and availability may limit recovery of old creation events.
 
@@ -29,7 +29,7 @@ No wallet connection, signing, trading, minting, redeeming, harvesting, or paid 
 
 ## Links
 
-- Live site: https://elix-index-site.vercel.app
+- Live site: https://elix-index.vercel.app
 - Repository: https://github.com/Bilalsnz/elix-index
 - Official Composite mechanics: https://montralaunch.com/docs/composites
 - Official contract documentation: https://montralaunch.com/docs/contracts
@@ -46,6 +46,5 @@ Open `index.html` in a modern browser. No build step or environment secrets are 
 
 **Demo path:** Open the Recipe Integrity Lab, paste a Composite contract address, verify the factory address, and select **Fetch recipe**. ELIX attempts to populate the original recipe, current balances, share supply and available public prices. Add verified creation-time prices to calculate historical allocation drift; optionally enter a secondary pool price to compare it with NAV.
 
-**Submission links:** https://elix-index-site.vercel.app · https://github.com/Bilalsnz/elix-index
+**Submission links:** https://elix-index.vercel.app · https://github.com/Bilalsnz/elix-index
 
-The default factory address is a development candidate and must be confirmed against the live CompositeFactory deployment before presenting a successful on-chain verification as official.
